@@ -18,7 +18,7 @@ export class RolPrivilegeService {
         Swal.showLoading();
       },
     });
-    const url = `${WEB_SERVICE}Privilege/GetRolPrivilege`;
+    const url = `${WEB_SERVICE}Privilege/GetRolPrivileges`;
 
     let answer: any;
 
