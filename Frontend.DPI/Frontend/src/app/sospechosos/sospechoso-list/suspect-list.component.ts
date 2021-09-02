@@ -3,7 +3,6 @@ import { SuspectService } from './../suspect.service';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Suspects } from '../interfaces/suspects';
 import { ModalDirective } from 'ngx-bootstrap/modal';
-
 @Component({
   selector: 'app-suspect-list',
   templateUrl: './suspect-list.component.html',
@@ -12,6 +11,8 @@ import { ModalDirective } from 'ngx-bootstrap/modal';
 export class SuspectListComponent implements OnInit {
   @ViewChild('viewSuspectInfoModal', { static: true }) viewSuspectInfoModal: ModalDirective;
   userFilterSelected: string = '';
+  totalRecords :number;
+  page:number =1;
   Suspects: Suspects[];
   currentSuspect: Suspects;
   modalOpen :boolean=false;
@@ -25,12 +26,12 @@ export class SuspectListComponent implements OnInit {
     await this.SuspectService.getSuspects().then((resp) => {
       console.log(resp);
       this.Suspects = resp;
+      this.totalRecords = this.Suspects.length;
     });
   }
   ShowModal(suspect:Suspects){
     this.currentSuspect = suspect;
     this.modalOpen=true;
-    console.log(this.currentSuspect.dniSuspect)
     this.viewSuspectInfoModal.show();
   }
   closeModal() {
