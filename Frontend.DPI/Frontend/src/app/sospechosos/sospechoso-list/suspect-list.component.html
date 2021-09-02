@@ -26,7 +26,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let suspect of Suspects | userFilter: userFilterSelected">
+          <tr *ngFor="let suspect of Suspects | userFilter: userFilterSelected | paginate: {  itemsPerPage:10, currentPage:page, totalItems:totalRecords }">
             <td>{{ suspect.dniSuspect }}</td>
             <td>{{ suspect.firstName  }}</td>
             <td>{{ suspect.middleName  }}</td>
@@ -39,7 +39,11 @@
           </tr>
         </tbody>
       </table>
+
+        <pagination-controls (pageChange)="page = $event"></pagination-controls>
+
     </div>
+  
   </div>
 
     <div bsModal #viewSuspectInfoModal="bs-modal"class="modal fade fondomodall" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"data-backdrop="static"aria-hidden="true">
@@ -60,13 +64,13 @@
                                                 <div class="card-block text-center text-white">
                                                     <div class="m-b-25"> <img src= "assets/Enrique_Convicto.png" width="300" height="200" class="img-radius" alt="User-Profile-Image"> </div>
                                                     <h5 class="f-w-600" style="color: black;" >  {{currentSuspect.firstName}} {{currentSuspect.middleName}} {{currentSuspect.thirdName}} {{currentSuspect.lastName}} </h5>
-                                                    <h6 class="f-w-600" style="color: black;" >  Alias: {{currentSuspect.alias}} </h6>
+                                                    <h6 class="f-w-600" style="color: black;" >  Alias: {{  currentSuspect.alias != "" ? currentSuspect.alias : 'No se conoce'}}  </h6>
                                                     <h6 class="b-b-default"></h6>
                                                     <br/>
                                                             <h6 class="f-w-400" style="color: black;text-align:left;">Edad: {{currentSuspect.age}}</h6>
                                                             <h6 class="f-w-400" style="color: black;text-align:left;">Sexo: {{currentSuspect.sex}}</h6>
                                                             <h6 class="f-w-400" style="color: black;text-align:left;">Estado Civil: {{currentSuspect.civilStatus}}</h6>
-                                                            <h6 class="f-w-400" style="color: black;text-align:left;">Tipo De Tatuaje: {{currentSuspect.tattoo}}</h6>
+                                                            <h6 class="f-w-400" style="color: black;text-align:left;">Tipo De Tatuaje: {{currentSuspect.tattoo != "" ? currentSuspect.tattoo : 'No se conoce'}}</h6>
                                                             <h6 class="f-w-400" style="color: black;text-align:left;">Edad: {{currentSuspect.age}}</h6>
                                                     <p>Web Designer</p> <i class=" mdi mdi-square-edit-outline feather icon-edit m-t-10 f-16"></i>
                                                 </div>
@@ -98,22 +102,27 @@
 
                                                         <div class="col-sm-6">
                                                             <p class="m-b-10 f-w-600">Caserio</p>
-                                                            <h6 class="text-muted f-w-400">{{ currentSuspect.caserio}} </h6>
+                                                            <h6 class="text-muted f-w-400">{{ currentSuspect.caserio != "" ? currentSuspect.caserio : 'No se conoce'}} </h6>
                                                         </div>
 
                                                         <div class="col-sm-6">
                                                             <p class="m-b-10 f-w-600">Aldea</p>
-                                                            <h6 class="text-muted f-w-400">{{ currentSuspect.village}} </h6>
+                                                            <h6 class="text-muted f-w-400">{{ currentSuspect.village != "" ? currentSuspect.village : 'No se conoce'}}  </h6>
                                                         </div>
 
                                                         <div class="col-sm-6">
                                                             <p class="m-b-10 f-w-600">Avenida</p>
-                                                            <h6 class="text-muted f-w-400">{{ currentSuspect.avenue}} </h6>
+                                                            <h6 class="text-muted f-w-400">{{ currentSuspect.avenue != "" ? currentSuspect.avenue : 'No se conoce'}}  </h6>
                                                         </div>
 
                                                         <div class="col-sm-6">
                                                             <p class="m-b-10 f-w-600">Pasaje</p>
-                                                            <h6 class="text-muted f-w-400">{{ currentSuspect.pasaje}} </h6>
+                                                            <h6 class="text-muted f-w-400">{{ currentSuspect.pasaje != "" ? currentSuspect.pasaje : 'No se conoce'}} </h6>
+                                                        </div>
+
+                                                        <div class="col-sm-6">
+                                                            <p class="m-b-10 f-w-600">No. De Casa</p>
+                                                            <h6 class="text-muted f-w-400">{{ currentSuspect.houseNumber != 0 ? currentSuspect.houseNumber :'No se conoce' }} </h6>
                                                         </div>
 
                                                         <div class="col-sm-6">
@@ -123,7 +132,7 @@
 
                                                         <div class="col-sm-6">
                                                             <p class="m-b-10 f-w-600">No. Pasaporte</p>
-                                                            <h6 class="text-muted f-w-400">{{ currentSuspect.passportNumber}}</h6>
+                                                            <h6 class="text-muted f-w-400">{{ currentSuspect.passportNumber != "" ? currentSuspect.passportNumber : 'No se conoce'}}</h6>
                                                         </div>
 
                                                     </div>
@@ -163,7 +172,7 @@
                                                     <div class="row">
                                                         <div class="col-sm-6">
                                                             <p class="m-b-10 f-w-600">Lugar de operacion</p>
-                                                            <h6 class="text-muted f-w-400">{{currentSuspect.operationPlace}}</h6>
+                                                            <h6 class="text-muted f-w-400">{{currentSuspect.operationPlace != "" ? currentSuspect.operationPlace :'No se conoce' }}</h6>
                                                         </div>
                                                     </div>
 
