@@ -49,6 +49,7 @@ namespace Backend.DPI.Models
         public string UsernameRegistryData { get; set; }
         public int DepartmentIdDepartment { get; set; }
         public DateTime CreationDate { get; set; }
+        public string LastModificationUser { get; set; }
 
         public virtual Department DepartmentIdDepartmentNavigation { get; set; }
         public virtual ICollection<CriminalDatum> CriminalData { get; set; }
