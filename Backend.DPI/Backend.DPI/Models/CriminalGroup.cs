@@ -5,9 +5,9 @@ using System.Collections.Generic;
 
 namespace Backend.DPI.Models
 {
-    public partial class CriminalGroup
+    public partial class CriminalGroupDto
     {
-        public CriminalGroup()
+        public CriminalGroupDto()
         {
             CriminalData = new HashSet<CriminalDatum>();
         }
