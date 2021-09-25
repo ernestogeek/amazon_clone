@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import Swal from 'sweetalert2';
 import { WEB_SERVICE } from '../configurations/config';
+import { CriminalRecord } from '../criminals/Interfaces/criminal-interface';
 
 @Injectable({
   providedIn: 'root'
@@ -11,22 +12,11 @@ export class CriminalRecordService {
   constructor(private http: HttpClient) { }
 
 
-  async createCriminal(criminal:Criminal ) {
-    let body = {
-      incidenceType: criminal.incidenceType,
-      incidenceZone: criminal.incidenceZone,
-      hierarchyCriminalGroup: criminal.hierarchyCriminalGroup,
-      periodBelong: String(criminal.periodBelong) + ' MESES',
-      operationPlace: criminal.operationPlace.toUpperCase(),
-      tatooType: criminal.tatooType,
-      suspectDni: criminal.suspectDni,
-      criminalGroupIdCg: Number(criminal.criminalGroupIdCg),
-    };
-
-    const url = `${WEB_SERVICE}CriminalDatum/AddCriminalData`;
+  async createRecordCriminal(criminal:CriminalRecord ) {
+    const url = `${WEB_SERVICE}CriminalRecord/AddCriminalRecord`;
     let answer: any = {};
     await this.http
-      .post(url, body)
+      .post(url, criminal)
       .toPromise()
       .then(async (ApiAnswer: any) => {
         answer = ApiAnswer;
@@ -48,7 +38,7 @@ export class CriminalRecordService {
         Swal.showLoading();
       },
     });
-    const url = `${WEB_SERVICE}CriminalDatum/GetCriminalData`;
+    const url = `${WEB_SERVICE}CriminalRecord/GetCriminalRecords`;
 
     let answer: any;
 
@@ -65,7 +55,7 @@ export class CriminalRecordService {
   }
 
   async getCriminalByDNI(dni: string) {
-    const url = `${WEB_SERVICE}CriminalDatum/GetCriminalDAtaByDni?DNI=${dni}`;
+    const url = `${WEB_SERVICE}CriminalRecord/GetCriminalRecordByDNI?DNI=${dni}`;
     let answer: any = {};
     await this.http
       .get(url)
@@ -99,25 +89,14 @@ export class CriminalRecordService {
     return answer;
   }
 
-  async updtCriminalData(criminal:Criminal) {
-    let body = {
-      idCriminalData: criminal.idCriminalData,
-      incidenceType: criminal.incidenceType,
-      incidenceZone: criminal.incidenceZone,
-      hierarchyCriminalGroup: criminal.hierarchyCriminalGroup,
-      periodBelong: String(criminal.periodBelong) + ' MESES',
-      operationPlace: criminal.operationPlace.toUpperCase(),
-      tatooType: criminal.tatooType,
-      suspectDni: criminal.suspectDni,
-      criminalGroupIdCg: Number(criminal.criminalGroupIdCg),
-    };
+  async updtCriminalRecord(criminal:CriminalRecord) {
 
-    console.log(JSON.stringify(body));
+  
 
-    const url = `${WEB_SERVICE}CriminalDatum/UpdateCriminalDataById`;
+    const url = `${WEB_SERVICE}CriminalRecord/UpdateCriminalRecordByDni`;
     let answer: any = {};
     await this.http
-      .put(url, body)
+      .put(url, criminal)
       .toPromise()
       .then(async (ApiAnswer: any) => {
         answer = ApiAnswer;
